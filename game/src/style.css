@@ -188,7 +188,13 @@ h1, h2, h3, .logo, .lot-name, .cat-name, .contract-word, .key-letter { font-fami
 .event-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--vermilion); margin-right: 5px; vertical-align: -1px; }
 
 /* ---- Overlays ---- */
-.overlay { position: fixed; inset: 0; background: rgba(30, 42, 56, 0.72); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
+/* ---- v9: photo backdrops — the town sits in a real landscape now ----
+   The overlays (menu / how-to / end / pause) sit on the golden field
+   photo under a dark scrim; the boot plate stays plain paper (its own
+   rule below wins by specificity). The panels themselves are unchanged
+   paper, so no text sits on the photo except the skyline strip's
+   empty-state line — and that strip keeps a heavy cream wash. */
+.overlay { position: fixed; inset: 0; background: linear-gradient(rgba(30, 42, 56, 0.58), rgba(30, 42, 56, 0.58)), url(../images/field.jpg) center/cover no-repeat; display: flex; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
 .overlay.hidden { display: none; }
 .panel { background: var(--paper); border: 3px solid var(--ink); border-radius: 6px; max-width: 620px; padding: 26px 30px; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35); text-align: center; position: relative; }
 .panel h1 { font-size: 44px; margin: 4px 0 8px; letter-spacing: 0.05em; }
@@ -237,7 +243,9 @@ h1, h2, h3, .logo, .lot-name, .cat-name, .contract-word, .key-letter { font-fami
 #btn-coach-done { border: 2px solid var(--ink); background: #fff; font-weight: 700; font-size: 11px; padding: 5px 9px; border-radius: 3px; letter-spacing: 0.04em; }
 
 /* ---- Skyline: the town as a place (v5) ---- */
-#skyline { border: 2px solid var(--ink); border-radius: 4px; background: linear-gradient(#FDF9EF, #F7F1E3); margin-bottom: 8px; overflow: hidden; }
+/* v9: the strip is a misty meadow photo under a heavy cream wash — the
+   SVG sun, clouds, hill and buildings stay the readable foreground. */
+#skyline { border: 2px solid var(--ink); border-radius: 4px; background: linear-gradient(rgba(247, 241, 227, 0.74), rgba(247, 241, 227, 0.80)), url(../images/meadow.jpg) center 30%/cover no-repeat; margin-bottom: 8px; overflow: hidden; }
 .skyline-svg { display: block; width: 100%; height: auto; }
 .b-icon { display: block; }
 .lot .b-icon { margin-bottom: 2px; }
@@ -395,7 +403,9 @@ body.hitstop * { animation-play-state: paused !important; }
 #board.day-phase-noon { background: transparent; }
 #board.day-phase-dusk { background: rgba(217, 72, 43, 0.10); border-radius: 6px; }
 /* v8: the dusk sky is a deeper rose now, so the phase change is felt. */
-#board.day-phase-dusk #skyline { background: linear-gradient(#F5CFA8, #EDBC8F); }
+/* v9: the phase tints are washes over the same meadow photo, not flat
+   gradients — the photo stays, the tint changes with the day. */
+#board.day-phase-dusk #skyline { background: linear-gradient(rgba(245, 207, 168, 0.74), rgba(237, 188, 143, 0.80)), url(../images/meadow.jpg) center 30%/cover no-repeat; }
 
 /* ---- v6: town name + lifetime record (items 15, 18) ---- */
 .town-name { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); font-weight: 700; }
@@ -486,8 +496,9 @@ body.shot-mode .cloud, body.shot-mode .smoke i, body.shot-mode .demo-bldg.demo-a
 }
 /* ---- v7: morning sky + letterpress grain ---- */
 /* v8: the morning sky is a deeper gold now, so the phase change is felt. */
-#board.day-phase-morning #skyline { background: linear-gradient(#FDEBB0, #F7EFD8); }
-#menu-skyline { background: linear-gradient(#FDF6DC, #F7F1E3); border-radius: 4px; }
+/* v9: same meadow photo, gold wash for the morning. */
+#board.day-phase-morning #skyline { background: linear-gradient(rgba(253, 235, 176, 0.72), rgba(247, 239, 216, 0.78)), url(../images/meadow.jpg) center 30%/cover no-repeat; }
+#menu-skyline { background: linear-gradient(rgba(253, 246, 220, 0.68), rgba(247, 241, 227, 0.74)), url(../images/meadow.jpg) center 40%/cover no-repeat; border-radius: 4px; }
 .lot.built { background-image: radial-gradient(rgba(30,42,56,0.05) 1px, transparent 1.2px); background-size: 6px 6px; }
 
 /* ---- v6 item 8: mobile layout (<=760px) ---- */

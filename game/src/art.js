@@ -216,7 +216,9 @@ export function skylineSVG(lots, townName = '', season = '', cheer = false, phas
   const birds = birdG(150 + (h % 120), 22, 17 + (h % 6)) + birdG(300 + ((h >> 4) % 90), 14, 21 + (h % 5));
   if (standing.length === 0) {
     const dashedHouse = `<g fill="none" stroke="${SLATE}" stroke-width="1.5" stroke-dasharray="3 2"><polygon points="68,30 77,21 86,30"/><rect x="70" y="30" width="14" height="12"/><rect x="75" y="34" width="4" height="8"/></g>`;
-    return `<svg class="skyline-svg" viewBox="0 0 480 56" role="img" aria-label="Empty skyline — build your first word">${sun}${clouds}${birds}${hill}${ground}${dashedHouse}<text x="104" y="34" font-family="Georgia, serif" font-size="14" font-style="italic" fill="${SLATE}">the skyline is empty — build your first word</text></svg>`;
+    // v9: this line sits on the meadow photo now — SLATE measured 3.1–4.1
+    // on the washed photo (fails WCAG AA 4.5); INK measures 8.0–10.6.
+    return `<svg class="skyline-svg" viewBox="0 0 480 56" role="img" aria-label="Empty skyline — build your first word">${sun}${clouds}${birds}${hill}${ground}${dashedHouse}<text x="104" y="34" font-family="Georgia, serif" font-size="14" font-style="italic" fill="${INK}">the skyline is empty — build your first word</text></svg>`;
   }
   const step = Math.min(40, 400 / Math.max(1, standing.length));
   const icons = standing.map((name, i) =>
