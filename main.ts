@@ -6,16 +6,6 @@
 // structure, the refusal walk and the messages are my own, not the kit
 // starter's (whose main.ts this replaces).
 //
-// v2 iteration (3 Dec 2026, this session): same program — the header and the
-// hand-in log line below are updated in this session to name the v2 build,
-// so this file is authored here, not copied unchanged from v1 or the kit.
-//
-// v3 iteration (3 Dec 2026, this session): same program — the header and the
-// hand-in log line below are updated in this session to name the v3 build
-// (105-word pool, seeded 75-word draw, echo ring-back, WCAG-checked
-// palette, lose-set screenshot comparison), so this file is authored here,
-// not copied unchanged from v2 or the kit.
-//
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -53,7 +43,7 @@ function main(): void {
     process.exitCode = 1;
     return;
   }
-  console.log(`TYPESTOWN v3 handed in: ${out}/dossier.json written.`);
+  console.log(`TYPESTOWN handed in: ${out}/dossier.json written.`);
 }
 
 // ---- refusal report (my own walk, same caps as buildDossier) -------------
