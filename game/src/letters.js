@@ -38,42 +38,21 @@ export const BY_NAME = new Map(BUILDINGS.map((b) => [b.name, b]));
 // All distinct syllable tiles in the catalogue.
 export const SYLLABLES = [...new Set(BUILDINGS.flatMap((b) => b.syllables))];
 
-// Build the syllable bag from a building list (default: the whole pool):
-// every syllable appears 2 times, plus once more per catalogue word that
-// uses it, so common syllables (ER, Y) are plentiful and rare ones (BRAR,
-// PRINT) still show up. Returns a shuffled array of tiles; each tile is
-// { text, id } with a unique id so the tray can track it.
-// v3: the bag is built from the run's DRAWN catalogue, so the tray only
-// ever holds tiles this town can actually spell with.
-export function buildBag(shuffle, buildings = BUILDINGS) {
+// Build the syllable bag: every syllable appears 2 times, plus once more per
+// catalogue word that uses it, so common syllables (ER, Y) are plentiful and
+// rare ones (BRAR, PRINT) still show up. Returns a shuffled array of tiles;
+// each tile is { text, id } with a unique id so the tray can track it.
+export function buildBag(shuffle) {
   const uses = new Map();
-  for (const b of buildings) {
+  for (const b of BUILDINGS) {
     for (const s of new Set(b.syllables)) uses.set(s, (uses.get(s) ?? 0) + 1);
   }
   const tiles = [];
-  for (const s of [...new Set(buildings.flatMap((b) => b.syllables))]) {
+  for (const s of SYLLABLES) {
     const count = 2 + (uses.get(s) ?? 0);
     for (let i = 0; i < count; i++) tiles.push({ text: s, id: `${s}#${i}` });
   }
   return shuffle(tiles);
-}
-
-// v3: draw a run's catalogue from the pool, seeded. `counts` maps syllable
-// size -> how many to take (DRAW in config.js: 21/36/18 = 75). Each size is
-// shuffled separately so the composition is guaranteed, then the drawn set
-// is returned (the caller keeps BUILDINGS order for display).
-export function drawCatalogue(rng, counts) {
-  const picked = new Set();
-  for (const size of [1, 2, 3]) {
-    const group = BUILDINGS.filter((b) => b.syllables.length === size);
-    const order = group.slice();
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
-    }
-    for (let k = 0; k < Math.min(counts[size] ?? 0, order.length); k++) picked.add(order[k].name);
-  }
-  return picked;
 }
 
 // Can the tray (array of tiles) spell `word`? Returns the list of tile ids
